@@ -58,6 +58,10 @@ def main():
                               action=BooleanOptionalAction, default=True,
                               help='Exposes PVE subscription info')
 
+    nodeflags.add_argument('--collector.qga_fs', dest='collector_qga_fs',
+                              action=BooleanOptionalAction, default=False,
+                              help='use Qemu Guest Agent metrics')
+
     scrapeflags = parser.add_argument_group('scrape collectors', description=(
         'metrics concerning the operation of the Prometheus PVE exporter itself.'
     ))
@@ -94,7 +98,8 @@ def main():
         resources=params.collector_resources,
         backup_info=params.collector_backup_info,
         config=params.collector_config,
-        replication=params.collector_replication
+        replication=params.collector_replication,
+        qga_fs=params.collector_qga_fs
     )
     scrape_metrics.API_METRICS_ENABLED = params.api_metrics_enabled
     scrape_metrics.TARGET_METRICS_ENABLED = params.target_metrics_enabled

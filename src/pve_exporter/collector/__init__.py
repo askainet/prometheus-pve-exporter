@@ -20,6 +20,7 @@ from pve_exporter.collector.node import (
     NodeReplicationCollector,
     SubscriptionCollector
 )
+from pve_exporter.collector.qga import QgaFsCollector
 
 CollectorsOptions = collections.namedtuple('CollectorsOptions', [
     'status',
@@ -30,7 +31,8 @@ CollectorsOptions = collections.namedtuple('CollectorsOptions', [
     'resources',
     'backup_info',
     'config',
-    'replication'
+    'replication',
+    'qga_fs'
 ])
 
 
@@ -58,5 +60,7 @@ def collect_pve(config, host, cluster, node, options: CollectorsOptions):
         registry.register(NodeConfigCollector(pve))
     if node and options.replication:
         registry.register(NodeReplicationCollector(pve))
+    if node and options.qga_fs:
+        registry.register(QgaFsCollector(pve))
 
     return generate_latest(registry)
